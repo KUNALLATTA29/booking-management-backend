@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="description" content="Instagram Stories - Mobile Story Viewer">
+  <meta name="theme-color" content="#667eea">
+  <title>Instagram Stories</title>
+  <link rel="stylesheet" href="/src/styles/main.css">
+  <style>
+    .app-header {
+      text-align: center;
+      color: white;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .app-header h1 {
+      font-size: 32px;
+      font-weight: 700;
+      margin: 0 0 8px 0;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+      background: linear-gradient(135deg, #fff 0%, #f0f0f0 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .app-header p {
+      font-size: 14px;
+      opacity: 0.9;
+      margin: 0;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    }
+    .stories-label {
+      font-size: 16px;
+      font-weight: 600;
+      color: #262626;
+      padding: 0 20px 12px 20px;
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <div class="app-header">
+      <h1>📸 Instagram Stories</h1>
+      <p>Tap any story to view</p>
+    </div>
+    <div id="story-list-container"></div>
+    <div id="story-viewer-container"></div>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

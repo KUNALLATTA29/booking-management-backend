@@ -1,0 +1,287 @@
+/* Story Viewer Component Styles */
+
+.story-viewer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #000;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  /* Prevent scrolling when viewer is open */
+  touch-action: none;
+  /* GPU acceleration for better performance */
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+/* Close button */
+.story-close-button {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 44px;
+  height: 44px;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  color: white;
+  font-size: 32px;
+  font-weight: 300;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 10002;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  padding: 0;
+  /* Ensure it's above everything and clickable */
+  pointer-events: auto !important;
+  /* Better tap target for mobile */
+  -webkit-tap-highlight-color: rgba(255, 255, 255, 0.2);
+  user-select: none;
+  /* Make sure it's always on top */
+  isolation: isolate;
+}
+
+.story-close-button:hover {
+  background: rgba(255, 255, 255, 0.25);
+  border-color: rgba(255, 255, 255, 0.5);
+  transform: scale(1.1);
+}
+
+.story-close-button:active {
+  background: rgba(255, 255, 255, 0.35);
+  transform: scale(0.95);
+}
+
+/* Mobile optimization for close button */
+@media (max-width: 768px) {
+  .story-close-button {
+    top: 12px;
+    right: 12px;
+    width: 40px;
+    height: 40px;
+    font-size: 30px;
+    /* Larger tap target for mobile */
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+/* Safe area support for notched devices */
+@supports (padding-top: env(safe-area-inset-top)) {
+  .story-close-button {
+    top: calc(16px + env(safe-area-inset-top));
+    right: calc(16px + env(safe-area-inset-right));
+  }
+}
+
+.story-content {
+  flex: 1;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  background-color: #000;
+  /* Optimize rendering with GPU acceleration */
+  will-change: transform;
+  transform: translateZ(0);
+  overflow: hidden;
+}
+
+.story-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  /* Prevent image dragging */
+  pointer-events: none;
+  /* GPU acceleration */
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  /* Smooth opacity transition for crossfade */
+  transition: opacity 0.3s ease-in-out;
+}
+
+/* Loading state */
+.story-loading {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #000;
+  z-index: 10;
+}
+
+.story-loading .loading-spinner {
+  width: 50px;
+  height: 50px;
+  border: 4px solid rgba(255, 255, 255, 0.3);
+  border-top: 4px solid #fff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Error state */
+.story-error {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: #000;
+  color: #fff;
+  z-index: 10;
+  padding: 2rem;
+  text-align: center;
+}
+
+.story-error-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.story-error p {
+  font-size: 1.1rem;
+  margin-bottom: 1.5rem;
+  color: #ed4956;
+  line-height: 1.5;
+}
+
+.story-error .retry-button {
+  padding: 0.75rem 2rem;
+  background-color: #fff;
+  color: #000;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.story-error .retry-button:hover {
+  background-color: #f0f0f0;
+}
+
+.story-error .retry-button:active {
+  background-color: #e0e0e0;
+  transform: scale(0.98);
+}
+
+/* Prevent text selection and callouts during story viewing */
+.story-viewer * {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Mobile optimization */
+@media (max-width: 768px) {
+  .story-viewer {
+    /* Ensure full-screen on mobile */
+    position: fixed;
+    width: 100vw;
+    height: 100vh;
+  }
+}
+
+/* Safe area support for notched devices */
+@supports (padding-top: env(safe-area-inset-top)) {
+  .story-viewer {
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+/* Desktop view - constrain to mobile width */
+@media (min-width: 769px) {
+  .story-viewer {
+    max-width: 414px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
+/* Transition effects */
+.story-image.transition-enabled {
+  transition: transform 0.3s ease-out, opacity 0.3s ease-out;
+  /* GPU acceleration for smooth transitions */
+  transform: translateZ(0);
+}
+
+/* Slide transitions - left navigation (next story) */
+.story-image.slide-left-enter {
+  transform: translateX(100%) translateZ(0);
+  opacity: 0;
+}
+
+.story-image.slide-left-active {
+  transform: translateX(0) translateZ(0);
+  opacity: 1;
+}
+
+.story-image.slide-left-exit {
+  transform: translateX(-100%) translateZ(0);
+  opacity: 0;
+}
+
+/* Slide transitions - right navigation (previous story) */
+.story-image.slide-right-enter {
+  transform: translateX(-100%) translateZ(0);
+  opacity: 0;
+}
+
+.story-image.slide-right-active {
+  transform: translateX(0) translateZ(0);
+  opacity: 1;
+}
+
+.story-image.slide-right-exit {
+  transform: translateX(100%) translateZ(0);
+  opacity: 0;
+}
+
+/* Ensure transitions don't interfere with tap zones */
+/* Tap controls remain responsive during transitions */
+.story-viewer.transitioning {
+  pointer-events: auto;
+}
+
+.story-viewer.transitioning .story-content {
+  pointer-events: none;
+}
+
+/* Make sure close button is always clickable */
+.story-viewer.transitioning .story-close-button {
+  pointer-events: auto !important;
+}
